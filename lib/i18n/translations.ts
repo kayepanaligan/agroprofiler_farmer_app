@@ -145,6 +145,13 @@ export interface Translations {
   tagalog: string;
   bisaya: string;
   languageChanged: string;
+  themeSettings: string;
+  fontSize: string;
+  fontSizeSmall: string;
+  fontSizeMedium: string;
+  fontSizeLarge: string;
+  fontSizeXLarge: string;
+  fontSizeChanged: string;
 }
 
 export const translations: Record<Language, Translations> = {
@@ -290,6 +297,15 @@ export const translations: Record<Language, Translations> = {
     tagalog: 'Tagalog',
     bisaya: 'Bisaya',
     languageChanged: 'Language changed successfully',
+
+    // Theme Settings
+    themeSettings: 'Theme Settings',
+    fontSize: 'Font Size',
+    fontSizeSmall: 'Small',
+    fontSizeMedium: 'Medium',
+    fontSizeLarge: 'Large',
+    fontSizeXLarge: 'Extra Large',
+    fontSizeChanged: 'Font size updated',
   },
 
   tl: {
@@ -434,6 +450,15 @@ export const translations: Record<Language, Translations> = {
     tagalog: 'Tagalog',
     bisaya: 'Bisaya',
     languageChanged: 'Matagumpay na nabago ang wika',
+
+    // Theme Settings
+    themeSettings: 'Settings ng Tema',
+    fontSize: 'Laki ng Font',
+    fontSizeSmall: 'Maliit',
+    fontSizeMedium: 'Katamtaman',
+    fontSizeLarge: 'Malaki',
+    fontSizeXLarge: 'Napakalaki',
+    fontSizeChanged: 'Na-update ang laki ng font',
   },
 
   bis: {
@@ -578,5 +603,14 @@ export const translations: Record<Language, Translations> = {
     tagalog: 'Tagalog',
     bisaya: 'Bisaya',
     languageChanged: 'Malampuson nga nabag-o ang pinulongan',
+
+    // Theme Settings
+    themeSettings: 'Settings sa Tema',
+    fontSize: 'Gidak-on sa Font',
+    fontSizeSmall: 'Gamay',
+    fontSizeMedium: 'Katunga',
+    fontSizeLarge: 'Dako',
+    fontSizeXLarge: 'Dako kaayo',
+    fontSizeChanged: 'Na-update ang gidak-on sa font',
   },
 };

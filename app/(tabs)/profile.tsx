@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { View, ScrollView, TouchableOpacity, StyleSheet, Alert } from 'react-native';
 import { useAuth } from '../../lib/store';
 import { useLanguage } from '../../lib/i18n/language-context';
+import { useFontSize, FontSize } from '../../lib/theme/font-size-context';
 import { useSidebar } from '../../lib/sidebar-context';
 import { QRCodeCard } from '../../components/QRCodeCard';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -27,6 +28,7 @@ import {
   PenLineIcon,
   GlobeIcon,
   ChevronRightIcon,
+  TypeIcon,
 } from 'lucide-react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { InformedConsent } from '../../lib/types';
@@ -38,6 +40,73 @@ const InfoRow = ({ label, value }: { label: string; value: string }) => (
     <Text className="text-sm font-medium text-right flex-1">{value}</Text>
   </View>
 );
+
+// ─────────────────────────────────────────────────────────────────
+// Font Size Selector Component
+// ─────────────────────────────────────────────────────────────────
+function FontSizeSelector() {
+  const { t } = useLanguage();
+  const { fontSize, setFontSize } = useFontSize();
+  
+  const fontSizes: { size: FontSize; label: string; preview: number }[] = [
+    { size: 'small', label: t.fontSizeSmall, preview: 12 },
+    { size: 'medium', label: t.fontSizeMedium, preview: 14 },
+    { size: 'large', label: t.fontSizeLarge, preview: 16 },
+    { size: 'xlarge', label: t.fontSizeXLarge, preview: 18 },
+  ];
+
+  const handleFontSizeChange = async (size: FontSize) => {
+    await setFontSize(size);
+    Alert.alert('✓', t.fontSizeChanged);
+  };
+
+  return (
+    <Card style={{ borderRadius: 20 }}>
+      <CardHeader className="pb-2">
+        <View className="flex-row items-center gap-2">
+          <TypeIcon size={15} color="#16a34a" />
+          <CardTitle className="text-sm font-bold text-primary">{t.fontSize}</CardTitle>
+        </View>
+      </CardHeader>
+      <CardContent className="pt-0 gap-2">
+        {fontSizes.map((item) => (
+          <TouchableOpacity
+            key={item.size}
+            onPress={() => handleFontSizeChange(item.size)}
+            activeOpacity={0.7}
+            style={[
+              styles.fontSizeOption,
+              fontSize === item.size && styles.fontSizeOptionActive,
+            ]}
+          >
+            <View style={styles.fontSizeOptionLeft}>
+              <Text
+                style={[
+                  styles.fontSizePreview,
+                  { fontSize: item.preview },
+                  fontSize === item.size && styles.fontSizePreviewActive,
+                ]}
+              >
+                Aa
+              </Text>
+              <Text
+                style={[
+                  styles.fontSizeLabel,
+                  fontSize === item.size && styles.fontSizeLabelActive,
+                ]}
+              >
+                {item.label}
+              </Text>
+            </View>
+            {fontSize === item.size && (
+              <CheckCircleIcon size={18} color="#16a34a" />
+            )}
+          </TouchableOpacity>
+        ))}
+      </CardContent>
+    </Card>
+  );
+}
 
 // ─────────────────────────────────────────────────────────────────
 // Language Selector Component
@@ -322,6 +391,44 @@ const styles = StyleSheet.create({
     color: '#16a34a',
     fontWeight: '700',
   },
+  fontSizeOption: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingVertical: 12,
+    paddingHorizontal: 14,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: '#e5e7eb',
+    backgroundColor: '#ffffff',
+  },
+  fontSizeOptionActive: {
+    borderColor: '#16a34a',
+    backgroundColor: '#f0fdf4',
+  },
+  fontSizeOptionLeft: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+  },
+  fontSizePreview: {
+    fontWeight: '700',
+    color: '#374151',
+    width: 32,
+    textAlign: 'center',
+  },
+  fontSizePreviewActive: {
+    color: '#16a34a',
+  },
+  fontSizeLabel: {
+    fontSize: 14,
+    fontWeight: '500',
+    color: '#374151',
+  },
+  fontSizeLabelActive: {
+    color: '#16a34a',
+    fontWeight: '700',
+  },
 });
 
 export default function ProfileScreen() {
@@ -404,6 +511,9 @@ export default function ProfileScreen() {
 
           {/* Language Settings */}
           <LanguageSelector />
+
+          {/* Font Size Settings */}
+          <FontSizeSelector />
 
           {/* Identity QR Card */}
           <Card style={{ borderRadius: 20 }}>
