@@ -19,7 +19,10 @@ import {
   UserIcon,
   MenuIcon,
   MessageCircleIcon,
+  SettingsIcon,
+  BellIcon,
 } from 'lucide-react-native';
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { getFarmerFarms, getFarmerAllocations, getFarmerReports } from '../../lib/api';
 import { Allocation, CropReport, Farm } from '../../lib/types';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -55,6 +58,7 @@ export default function DashboardScreen() {
   const [latestReport, setLatestReport] = useState<CropReport | null>(null);
   const [pendingCount, setPendingCount] = useState(0);
   const [refreshing, setRefreshing] = useState(false);
+  const [unreadNotifications] = useState(2); // Mock unread count
 
   const loadData = async () => {
     if (!farmer) return;
@@ -105,22 +109,74 @@ export default function DashboardScreen() {
           <View style={{ position: 'absolute', top: 0, right: 0, width: 160, height: 160, borderRadius: 80, backgroundColor: 'rgba(255,255,255,0.07)' }} />
           <View style={{ position: 'absolute', bottom: 20, left: -30, width: 100, height: 100, borderRadius: 50, backgroundColor: 'rgba(255,255,255,0.05)' }} />
 
-          {/* Top row: hamburger + title */}
-          <View className="flex-row items-center gap-3 mb-4">
-            <TouchableOpacity
-              onPress={openSidebar}
-              hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
-              style={{
-                width: 36, height: 36, borderRadius: 10,
-                backgroundColor: 'rgba(255,255,255,0.18)',
-                alignItems: 'center', justifyContent: 'center',
-              }}
-            >
-              <MenuIcon size={20} color="#ffffff" />
-            </TouchableOpacity>
-            <View className="flex-row items-center gap-2">
-              <SproutIcon size={18} color="rgba(255,255,255,0.85)" />
-              <Text className="text-white/90 text-base font-semibold">AgroProfiler</Text>
+          {/* Top row: hamburger + title + notifications + avatar */}
+          <View className="flex-row items-center justify-between mb-5">
+            {/* Left: hamburger + title */}
+            <View className="flex-row items-center gap-3">
+              <TouchableOpacity
+                onPress={openSidebar}
+                hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+                style={{
+                  width: 36, height: 36, borderRadius: 10,
+                  backgroundColor: 'rgba(255,255,255,0.18)',
+                  alignItems: 'center', justifyContent: 'center',
+                }}
+              >
+                <MenuIcon size={20} color="#ffffff" />
+              </TouchableOpacity>
+              <View className="flex-row items-center gap-2">
+                <SproutIcon size={18} color="rgba(255,255,255,0.85)" />
+                <Text className="text-white/90 text-base font-semibold">AgroProfiler</Text>
+              </View>
+            </View>
+
+            {/* Right: notifications + avatar */}
+            <View className="flex-row items-center gap-3">
+              {/* Notification Bell */}
+              <TouchableOpacity
+                onPress={() => router.push('/(tabs)/notifications' as any)}
+                hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+                style={{
+                  width: 36,
+                  height: 36,
+                  borderRadius: 10,
+                  backgroundColor: 'rgba(255,255,255,0.18)',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  position: 'relative',
+                }}
+              >
+                <BellIcon size={20} color="#ffffff" />
+                {unreadNotifications > 0 && (
+                  <View
+                    className="absolute"
+                    style={{
+                      top: 6,
+                      right: 6,
+                      minWidth: 8,
+                      height: 8,
+                      borderRadius: 4,
+                      backgroundColor: '#ef4444',
+                      borderWidth: 1.5,
+                      borderColor: '#16a34a',
+                    }}
+                  />
+                )}
+              </TouchableOpacity>
+
+              {/* Avatar */}
+              <TouchableOpacity
+                onPress={() => router.push('/(tabs)/profile' as any)}
+                hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+              >
+                <Avatar alt={`${farmer.firstName} ${farmer.lastName}`}>
+                  <AvatarFallback style={{ backgroundColor: 'rgba(255,255,255,0.95)', width: 36, height: 36 }}>
+                    <Text className="text-primary text-sm font-bold">
+                      {farmer.firstName.charAt(0)}{farmer.lastName.charAt(0)}
+                    </Text>
+                  </AvatarFallback>
+                </Avatar>
+              </TouchableOpacity>
             </View>
           </View>
 
@@ -187,6 +243,30 @@ export default function DashboardScreen() {
               </Text>
             </View>
             <ChevronRightIcon size={20} color="#16a34a" />
+          </TouchableOpacity>
+
+          {/* ── Settings Quick Access ── */}
+          <TouchableOpacity
+            onPress={() => router.push('/(tabs)/settings' as any)}
+            className="rounded-2xl p-4 flex-row items-center gap-3"
+            style={{ backgroundColor: '#f5f3ff', borderWidth: 1, borderColor: '#7c3aed' }}
+            activeOpacity={0.75}
+          >
+            <View
+              className="w-12 h-12 rounded-xl items-center justify-center"
+              style={{ backgroundColor: '#7c3aed' }}
+            >
+              <SettingsIcon size={24} color="#ffffff" />
+            </View>
+            <View style={{ flex: 1 }}>
+              <Text className="text-base font-bold" style={{ color: '#7c3aed' }}>
+                {t.settingsTitle}
+              </Text>
+              <Text className="text-xs" style={{ color: '#6b7280' }}>
+                {t.settingsSubtitle}
+              </Text>
+            </View>
+            <ChevronRightIcon size={20} color="#7c3aed" />
           </TouchableOpacity>
 
           {/* ── Quick Navigation ── */}

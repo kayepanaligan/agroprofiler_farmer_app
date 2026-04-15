@@ -9,10 +9,14 @@ import {
   NativeSyntheticEvent,
   TextInputKeyPressEventData,
   Alert,
+  TouchableOpacity,
+  Modal,
+  Animated,
 } from 'react-native';
 import { useColorScheme } from 'nativewind';
-import { SproutIcon, PhoneIcon, ShieldCheckIcon, ArrowLeftIcon, LeafIcon } from 'lucide-react-native';
+import { SproutIcon, PhoneIcon, ShieldCheckIcon, ArrowLeftIcon, LeafIcon, CheckSquareIcon, XIcon } from 'lucide-react-native';
 import { useAuth } from '../../lib/store';
+import { useLanguage } from '../../lib/i18n/language-context';
 import { sendOTP } from '../../lib/api';
 import { router } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -29,6 +33,7 @@ export default function LoginScreen() {
   const { colorScheme } = useColorScheme();
   const isDark = colorScheme === 'dark';
   const { login } = useAuth();
+  const { t } = useLanguage();
   const insets = useSafeAreaInsets();
 
   const [mobileNumber, setMobileNumber] = useState('');
@@ -36,6 +41,11 @@ export default function LoginScreen() {
   const [step, setStep] = useState<'phone' | 'otp'>('phone');
   const [loading, setLoading] = useState(false);
   const [resendTimer, setResendTimer] = useState(0);
+  const [consentAccepted, setConsentAccepted] = useState(false);
+  const [showConsentModal, setShowConsentModal] = useState(false);
+  const [modalConsentChecked, setModalConsentChecked] = useState(false);
+  const modalOpacity = useRef(new Animated.Value(0)).current;
+  const modalScale = useRef(new Animated.Value(0.9)).current;
 
   const inputRefs = useRef<(TextInput | null)[]>([]);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
@@ -43,6 +53,49 @@ export default function LoginScreen() {
   useEffect(() => {
     return () => { if (timerRef.current) clearInterval(timerRef.current); };
   }, []);
+
+  const openConsentModal = () => {
+    setModalConsentChecked(false); // Reset checkbox when opening
+    setShowConsentModal(true);
+    Animated.parallel([
+      Animated.timing(modalOpacity, {
+        toValue: 1,
+        duration: 200,
+        useNativeDriver: true,
+      }),
+      Animated.spring(modalScale, {
+        toValue: 1,
+        useNativeDriver: true,
+        tension: 50,
+        friction: 7,
+      }),
+    ]).start();
+  };
+
+  const closeConsentModal = () => {
+    Animated.parallel([
+      Animated.timing(modalOpacity, {
+        toValue: 0,
+        duration: 150,
+        useNativeDriver: true,
+      }),
+      Animated.timing(modalScale, {
+        toValue: 0.9,
+        duration: 150,
+        useNativeDriver: true,
+      }),
+    ]).start(() => {
+      setShowConsentModal(false);
+      setModalConsentChecked(false); // Reset after closing
+    });
+  };
+
+  const handleAcceptConsent = () => {
+    if (modalConsentChecked) {
+      setConsentAccepted(true);
+      closeConsentModal();
+    }
+  };
 
   const startResendTimer = () => {
     setResendTimer(RESEND_SECONDS);
@@ -96,6 +149,16 @@ export default function LoginScreen() {
   };
 
   const handleVerifyOTP = async () => {
+    // Check if consent is accepted
+    if (!consentAccepted) {
+      Alert.alert(
+        t.loginConsentRequired,
+        t.loginConsentMustAgree,
+        [{ text: 'OK' }]
+      );
+      return;
+    }
+
     const filledOtp = otp.map((d) => d || '0');
     setOtp(filledOtp);
     const code = filledOtp.join('');
@@ -238,39 +301,85 @@ export default function LoginScreen() {
               <CardContent className="gap-5 pt-1">
 
                 {/* OTP Boxes */}
-                <View>
-                  <Label className="text-sm font-semibold mb-3">Verification Code</Label>
-                  <View className="flex-row justify-between gap-2">
+                <View className="gap-3">
+                  <Label className="text-sm font-semibold text-center">Verification Code</Label>
+                  <View className="flex-row justify-center gap-1.5">
                     {otp.map((digit, index) => (
-                      <TextInput
+                      <View
                         key={index}
-                        ref={(ref) => { inputRefs.current[index] = ref; }}
-                        value={digit}
-                        onChangeText={(text) => handleOtpChange(text, index)}
-                        onKeyPress={(e) => handleOtpKeyPress(e, index)}
-                        keyboardType="number-pad"
-                        maxLength={1}
-                        selectTextOnFocus
                         style={{
-                          flex: 1,
-                          height: 60,
-                          borderRadius: 14,
+                          width: 42,
+                          height: 42,
+                          borderRadius: 10,
                           borderWidth: 2,
-                          borderColor: digit ? '#16a34a' : isDark ? '#374151' : '#e5e7eb',
+                          borderColor: digit ? '#16a34a' : (isDark ? '#374151' : '#e5e7eb'),
                           backgroundColor: digit
                             ? (isDark ? '#14532d' : '#f0fdf4')
-                            : (isDark ? '#1f2937' : '#f9fafb'),
-                          color: isDark ? '#ffffff' : '#111827',
-                          fontSize: 26,
-                          fontWeight: '800',
-                          textAlign: 'center',
+                            : (isDark ? '#1f2937' : '#ffffff'),
+                          justifyContent: 'center',
+                          alignItems: 'center',
+                          shadowColor: digit ? '#16a34a' : '#000',
+                          shadowOffset: { width: 0, height: 2 },
+                          shadowOpacity: digit ? 0.15 : 0.05,
+                          shadowRadius: 4,
+                          elevation: digit ? 3 : 1,
                         }}
-                      />
+                      >
+                        <TextInput
+                          ref={(ref) => { inputRefs.current[index] = ref; }}
+                          value={digit}
+                          onChangeText={(text) => handleOtpChange(text, index)}
+                          onKeyPress={(e) => handleOtpKeyPress(e, index)}
+                          keyboardType="number-pad"
+                          maxLength={1}
+                          selectTextOnFocus
+                          style={{
+                            width: '100%',
+                            height: '100%',
+                            color: isDark ? '#ffffff' : '#111827',
+                            fontSize: 22,
+                            fontWeight: '800',
+                            textAlign: 'center',
+                            textAlignVertical: 'center',
+                            padding: 0,
+                          }}
+                        />
+                      </View>
                     ))}
                   </View>
                 </View>
 
-                <Button onPress={handleVerifyOTP} disabled={loading} className="h-14 rounded-2xl">
+                {/* Informed Consent Button */}
+                <View className="items-center py-2">
+                  <TouchableOpacity
+                    onPress={openConsentModal}
+                    activeOpacity={0.7}
+                    className="flex-row items-center gap-2"
+                  >
+                    <ShieldCheckIcon
+                      size={18}
+                      color={consentAccepted ? '#16a34a' : (isDark ? '#9ca3af' : '#6b7280')}
+                    />
+                    <Text
+                      className="text-sm font-semibold"
+                      style={{
+                        color: consentAccepted ? '#16a34a' : (isDark ? '#9ca3af' : '#6b7280'),
+                        textDecorationLine: 'underline',
+                      }}
+                    >
+                      {consentAccepted ? '✓ Consent Accepted' : 'Read Informed Consent'}
+                    </Text>
+                  </TouchableOpacity>
+                </View>
+
+                <Button
+                  onPress={handleVerifyOTP}
+                  disabled={loading || !consentAccepted}
+                  className="h-14 rounded-2xl"
+                  style={{
+                    opacity: consentAccepted ? 1 : 0.5,
+                  }}
+                >
                   {loading ? (
                     <ActivityIndicator color="#ffffff" size="small" />
                   ) : (
@@ -314,6 +423,156 @@ export default function LoginScreen() {
           </Text>
         </View>
       </ScrollView>
+
+      {/* Informed Consent Modal */}
+      <Modal
+        transparent
+        visible={showConsentModal}
+        animationType="fade"
+        onRequestClose={closeConsentModal}
+      >
+        <View className="flex-1 bg-black/50 justify-center items-center px-4">
+          <Animated.View
+            style={{
+              opacity: modalOpacity,
+              transform: [{ scale: modalScale }],
+              width: '100%',
+              maxWidth: 500,
+              maxHeight: '80%',
+              backgroundColor: isDark ? '#1f2937' : '#ffffff',
+              borderRadius: 24,
+              overflow: 'hidden',
+              shadowColor: '#000',
+              shadowOffset: { width: 0, height: 8 },
+              shadowOpacity: 0.3,
+              shadowRadius: 24,
+              elevation: 8,
+            }}
+          >
+            {/* Modal Header */}
+            <View
+              className="px-6 py-5 flex-row items-center justify-between"
+              style={{
+                backgroundColor: '#16a34a',
+              }}
+            >
+              <View className="flex-row items-center gap-3 flex-1">
+                <View
+                  className="w-12 h-12 rounded-xl items-center justify-center"
+                  style={{ backgroundColor: 'rgba(255,255,255,0.2)' }}
+                >
+                  <ShieldCheckIcon size={24} color="#ffffff" />
+                </View>
+                <View className="flex-1">
+                  <Text className="text-xl font-bold text-white">
+                    {t.loginConsentTitle}
+                  </Text>
+                  <Text className="text-xs text-white/80 mt-0.5">
+                    {t.loginConsentDescription}
+                  </Text>
+                </View>
+              </View>
+              <TouchableOpacity
+                onPress={closeConsentModal}
+                hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+                className="w-9 h-9 rounded-lg items-center justify-center"
+                style={{ backgroundColor: 'rgba(255,255,255,0.2)' }}
+              >
+                <XIcon size={20} color="#ffffff" />
+              </TouchableOpacity>
+            </View>
+
+            {/* Modal Content */}
+            <ScrollView className="px-6 py-5" showsVerticalScrollIndicator={false}>
+              <View className="gap-4">
+                {/* Consent Points */}
+                <View
+                  className="p-4 rounded-xl"
+                  style={{
+                    backgroundColor: isDark ? '#111827' : '#f9fafb',
+                  }}
+                >
+                  <View className="gap-3">
+                    <View className="flex-row items-start gap-3">
+                      <Text className="text-sm font-bold text-primary mt-0.5">1.</Text>
+                      <Text className="text-sm text-foreground flex-1">{t.loginConsentPoint1}</Text>
+                    </View>
+                    <View className="flex-row items-start gap-3">
+                      <Text className="text-sm font-bold text-primary mt-0.5">2.</Text>
+                      <Text className="text-sm text-foreground flex-1">{t.loginConsentPoint2}</Text>
+                    </View>
+                    <View className="flex-row items-start gap-3">
+                      <Text className="text-sm font-bold text-primary mt-0.5">3.</Text>
+                      <Text className="text-sm text-foreground flex-1">{t.loginConsentPoint3}</Text>
+                    </View>
+                    <View className="flex-row items-start gap-3">
+                      <Text className="text-sm font-bold text-primary mt-0.5">4.</Text>
+                      <Text className="text-sm text-foreground flex-1">{t.loginConsentPoint4}</Text>
+                    </View>
+                    <View className="flex-row items-start gap-3">
+                      <Text className="text-sm font-bold text-primary mt-0.5">5.</Text>
+                      <Text className="text-sm text-foreground flex-1">{t.loginConsentPoint5}</Text>
+                    </View>
+                  </View>
+                </View>
+
+                {/* Consent Checkbox */}
+                <TouchableOpacity
+                  onPress={() => setModalConsentChecked(!modalConsentChecked)}
+                  activeOpacity={0.7}
+                  className="flex-row items-center gap-3 p-4 rounded-xl"
+                  style={{
+                    backgroundColor: modalConsentChecked ? '#f0fdf4' : (isDark ? '#374151' : '#f3f4f6'),
+                    borderWidth: 2,
+                    borderColor: modalConsentChecked ? '#16a34a' : (isDark ? '#6b7280' : '#9ca3af'),
+                  }}
+                >
+                  <View
+                    className="w-7 h-7 items-center justify-center"
+                    style={{
+                      backgroundColor: modalConsentChecked ? '#16a34a' : (isDark ? '#4b5563' : '#d1d5db'),
+                      borderRadius: 8,
+                      borderWidth: 2,
+                      borderColor: modalConsentChecked ? '#16a34a' : (isDark ? '#6b7280' : '#9ca3af'),
+                    }}
+                  >
+                    {modalConsentChecked && <CheckSquareIcon size={18} color="#ffffff" />}
+                  </View>
+                  <Text
+                    className="text-base font-bold flex-1"
+                    style={{
+                      color: modalConsentChecked ? '#16a34a' : (isDark ? '#9ca3af' : '#6b7280'),
+                    }}
+                  >
+                    {t.loginConsentAgree}
+                  </Text>
+                </TouchableOpacity>
+
+                {/* Continue Button */}
+                <TouchableOpacity
+                  onPress={handleAcceptConsent}
+                  activeOpacity={0.8}
+                  className="flex-row items-center justify-center gap-3 p-4 rounded-xl"
+                  style={{
+                    backgroundColor: modalConsentChecked ? '#16a34a' : (isDark ? '#4b5563' : '#d1d5db'),
+                    opacity: modalConsentChecked ? 1 : 0.5,
+                    shadowColor: modalConsentChecked ? '#16a34a' : 'transparent',
+                    shadowOffset: { width: 0, height: 4 },
+                    shadowOpacity: 0.3,
+                    shadowRadius: 8,
+                    elevation: modalConsentChecked ? 4 : 0,
+                  }}
+                  disabled={!modalConsentChecked}
+                >
+                  <Text className="text-lg font-bold text-white">
+                    Continue
+                  </Text>
+                </TouchableOpacity>
+              </View>
+            </ScrollView>
+          </Animated.View>
+        </View>
+      </Modal>
     </KeyboardAvoidingView>
   );
 }

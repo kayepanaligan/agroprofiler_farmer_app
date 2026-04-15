@@ -21,6 +21,11 @@ export interface Translations {
   navigation: string;
   account: string;
 
+  // Splash Screen
+  splashTagline: string;
+  splashLoading: string;
+  splashVersion: string;
+
   // Login
   loginTitle: string;
   loginSubtitle: string;
@@ -35,6 +40,18 @@ export interface Translations {
   verify: string;
   resendCode: string;
   didntReceiveCode: string;
+
+  // Login Consent
+  loginConsentTitle: string;
+  loginConsentDescription: string;
+  loginConsentAgree: string;
+  loginConsentRequired: string;
+  loginConsentMustAgree: string;
+  loginConsentPoint1: string;
+  loginConsentPoint2: string;
+  loginConsentPoint3: string;
+  loginConsentPoint4: string;
+  loginConsentPoint5: string;
 
   // Home
   welcomeBack: string;
@@ -138,7 +155,22 @@ export interface Translations {
   updateProfile: string;
   contactSupport: string;
 
+  // Notifications
+  notifications: string;
+  notificationsTitle: string;
+  notificationsEmpty: string;
+  notificationsEmptySubtitle: string;
+  markAsRead: string;
+  markAllAsRead: string;
+  justNow: string;
+  minutesAgo: string;
+  hoursAgo: string;
+  daysAgo: string;
+
   // Settings
+  settingsTitle: string;
+  settingsSubtitle: string;
+  appearanceSection: string;
   languageSettings: string;
   selectLanguage: string;
   english: string;
@@ -152,6 +184,23 @@ export interface Translations {
   fontSizeLarge: string;
   fontSizeXLarge: string;
   fontSizeChanged: string;
+
+  // About
+  aboutTitle: string;
+  aboutSubtitle: string;
+  aboutDescription: string;
+  visionTitle: string;
+  visionText: string;
+  missionTitle: string;
+  missionText: string;
+  goalsTitle: string;
+  goal1: string;
+  goal2: string;
+  goal3: string;
+  goal4: string;
+  goal5: string;
+  developedBy: string;
+  version: string;
 }
 
 export const translations: Record<Language, Translations> = {
@@ -173,6 +222,11 @@ export const translations: Record<Language, Translations> = {
     navigation: 'Navigation',
     account: 'Account',
 
+    // Splash Screen
+    splashTagline: 'Farmer Self-Service Portal',
+    splashLoading: 'Loading...',
+    splashVersion: 'v1.0',
+
     // Login
     loginTitle: 'AgroProfiler',
     loginSubtitle: 'Farmer Self-Service Portal',
@@ -186,8 +240,20 @@ export const translations: Record<Language, Translations> = {
     verifying: 'Verifying...',
     verify: 'Verify',
     resendCode: 'Resend Code',
-    didntReceiveCode: "Didn't receive code?",
-
+    didntReceiveCode: 'Didn\'t receive code?',
+    
+    // Login Consent
+    loginConsentTitle: 'Informed Consent',
+    loginConsentDescription: 'Please read and agree before continuing',
+    loginConsentAgree: 'I agree to the terms',
+    loginConsentRequired: 'Consent Required',
+    loginConsentMustAgree: 'You must agree to the informed consent before logging in',
+    loginConsentPoint1: 'I voluntarily agree to participate in the AgroProfiler system',
+    loginConsentPoint2: 'I understand that my personal and farm data will be collected for agricultural planning',
+    loginConsentPoint3: 'I consent to the use of my data for research, policy making, and program implementation',
+    loginConsentPoint4: 'I understand that my information will be kept confidential and secure',
+    loginConsentPoint5: 'I can withdraw my consent at any time by contacting the Department of Agriculture',
+    
     // Home
     welcomeBack: 'Welcome back',
     totalFarms: 'Total Farms',
@@ -298,14 +364,46 @@ export const translations: Record<Language, Translations> = {
     bisaya: 'Bisaya',
     languageChanged: 'Language changed successfully',
 
+    // Notifications
+    notifications: 'Notifications',
+    notificationsTitle: 'Notifications',
+    notificationsEmpty: 'No notifications yet',
+    notificationsEmptySubtitle: 'You\'re all caught up!',
+    markAsRead: 'Mark as read',
+    markAllAsRead: 'Mark all as read',
+    justNow: 'Just now',
+    minutesAgo: 'min ago',
+    hoursAgo: 'hr ago',
+    daysAgo: 'days ago',
+
     // Theme Settings
     themeSettings: 'Theme Settings',
+    settingsTitle: 'Settings',
+    settingsSubtitle: 'Customize your app experience',
+    appearanceSection: 'Appearance',
     fontSize: 'Font Size',
     fontSizeSmall: 'Small',
     fontSizeMedium: 'Medium',
     fontSizeLarge: 'Large',
     fontSizeXLarge: 'Extra Large',
     fontSizeChanged: 'Font size updated',
+
+    // About
+    aboutTitle: 'About AgroProfiler',
+    aboutSubtitle: 'Farmer Self-Service Portal',
+    aboutDescription: 'AgroProfiler is a comprehensive agricultural management system developed by the Department of Agriculture to streamline farmer registration, farm profiling, allocation distribution, and agricultural program monitoring. It serves as a centralized platform for managing farmer data and ensuring efficient delivery of agricultural services and support.',
+    visionTitle: 'Vision',
+    visionText: 'To become the leading digital platform for agricultural data management and service delivery, empowering Filipino farmers with timely access to resources, information, and government support programs.',
+    missionTitle: 'Mission',
+    missionText: 'To provide a unified, accessible, and secure system that facilitates accurate farmer registration, efficient resource allocation, transparent distribution of agricultural inputs, and data-driven decision making for sustainable agricultural development.',
+    goalsTitle: 'Goals',
+    goal1: 'Digitize and centralize farmer registration and farm profiling processes',
+    goal2: 'Ensure transparent and efficient distribution of agricultural inputs and allocations',
+    goal3: 'Enable data-driven policy making and agricultural program planning',
+    goal4: 'Improve accessibility of government agricultural services to farmers',
+    goal5: 'Support sustainable agricultural development through accurate data collection and monitoring',
+    developedBy: 'Developed by Department of Agriculture',
+    version: 'Version 1.0',
   },
 
   tl: {
@@ -326,6 +424,11 @@ export const translations: Record<Language, Translations> = {
     navigation: 'Navegasyon',
     account: 'Account',
 
+    // Splash Screen
+    splashTagline: 'Portal ng Self-Service para sa Magsasaka',
+    splashLoading: 'Naglo-load...',
+    splashVersion: 'v1.0',
+
     // Login
     loginTitle: 'AgroProfiler',
     loginSubtitle: 'Farmer Self-Service Portal',
@@ -340,6 +443,18 @@ export const translations: Record<Language, Translations> = {
     verify: 'I-verify',
     resendCode: 'I-resend ang Code',
     didntReceiveCode: 'Hindi nakatanggap ng code?',
+
+    // Login Consent
+    loginConsentTitle: 'Informed Consent',
+    loginConsentDescription: 'Basahin at payagan bago magpatuloy',
+    loginConsentAgree: 'Sumasang-ayon ako sa mga tuntunin',
+    loginConsentRequired: 'Kailangan ng Pahintulot',
+    loginConsentMustAgree: 'Dapat kang sumang-ayon sa informed consent bago mag-login',
+    loginConsentPoint1: 'Kusang loob akong sumasang-ayon na makilahok sa sistemang AgroProfiler',
+    loginConsentPoint2: 'Nauunawaan ko na ang aking personal at farm data ay mangongolekta para sa agricultural planning',
+    loginConsentPoint3: 'Sumasang-ayon ako sa paggamit ng aking data para sa pananaliksik, policy making, at program implementation',
+    loginConsentPoint4: 'Nauunawaan ko na ang aking impormasyon ay mananatiling kumpidensyal at secure',
+    loginConsentPoint5: 'Maaari kong bawiin ang aking pahintulot anumang oras sa pamamagitan ng pakikipag-ugnayan sa Department of Agriculture',
 
     // Home
     welcomeBack: 'Maligayang pagbabalik',
@@ -451,14 +566,46 @@ export const translations: Record<Language, Translations> = {
     bisaya: 'Bisaya',
     languageChanged: 'Matagumpay na nabago ang wika',
 
+    // Notifications
+    notifications: 'Mga Abiso',
+    notificationsTitle: 'Mga Abiso',
+    notificationsEmpty: 'Wala pang abiso',
+    notificationsEmptySubtitle: 'Walang bagong update!',
+    markAsRead: 'Markahan bilang nabasa',
+    markAllAsRead: 'Markahan lahat bilang nabasa',
+    justNow: 'Kaka lang',
+    minutesAgo: 'min ang nakalipas',
+    hoursAgo: 'hr ang nakalipas',
+    daysAgo: 'araw ang nakalipas',
+
     // Theme Settings
     themeSettings: 'Settings ng Tema',
+    settingsTitle: 'Settings',
+    settingsSubtitle: 'I-customize ang iyong karanasan sa app',
+    appearanceSection: 'Hitsura',
     fontSize: 'Laki ng Font',
     fontSizeSmall: 'Maliit',
     fontSizeMedium: 'Katamtaman',
     fontSizeLarge: 'Malaki',
     fontSizeXLarge: 'Napakalaki',
     fontSizeChanged: 'Na-update ang laki ng font',
+
+    // About
+    aboutTitle: 'Tungkol sa AgroProfiler',
+    aboutSubtitle: 'Portal ng Self-Service para sa Magsasaka',
+    aboutDescription: 'Ang AgroProfiler ay isang komprehensibong sistema sa pamamahala ng agrikultura na binuo ng Kagawaran ng Agrikultura upang i-streamline ang pagpaparehistro ng magsasaka, pagpiprofile ng sakahan, distribusyon ng aloksyon, at pagmamanman ng programang pang-agrikultura. Nagsisilbi itong sentralisadong platform para sa pamamahala ng data ng magsasaka at pagtiyak ng mahusay na paghahatid ng mga serbisyo at suporta sa agrikultura.',
+    visionTitle: 'Pananaw',
+    visionText: 'Maging nangungunang digital platform para sa pamamahala ng data sa agrikultura at paghahatid ng serbisyo, na nagbibigay-kapangyarihan sa mga magsasakang Pilipino na may retas na access sa mga resources, impormasyon, at mga programa ng suporta mula sa gobyerno.',
+    missionTitle: 'Misyon',
+    missionText: 'Magbigay ng nagkakaisa, accessible, at secure na sistema na nagpapadali ng tumpak na pagpaparehistro ng magsasaka, mahusay na alokasyon ng resources, transparent na distribusyon ng mga input sa agrikultura, at data-driven na paggawa ng desisyon para sa sustainable na pag-unlad ng agrikultura.',
+    goalsTitle: 'Mga Layunin',
+    goal1: 'I-digitize at i-centralize ang mga proseso ng pagpaparehistro ng magsasaka at pagpiprofile ng sakahan',
+    goal2: 'Siguraduhin ang transparent at mahusay na distribusyon ng mga input sa agrikultura at aloksyon',
+    goal3: 'Paganahin ang data-driven na paggawa ng patakaran at pagpaplano ng programang pang-agrikultura',
+    goal4: 'Pagbutihin ang accessibility ng mga serbisyo sa agrikultura ng gobyerno para sa mga magsasaka',
+    goal5: 'Suportahan ang sustainable na pag-unlad ng agrikultura sa pamamagitan ng tumpak na koleksyon ng data at pagmamanman',
+    developedBy: 'Binuo ng Kagawaran ng Agrikultura',
+    version: 'Bersyon 1.0',
   },
 
   bis: {
@@ -467,17 +614,22 @@ export const translations: Record<Language, Translations> = {
     farms: 'Mga Uma',
     allocations: 'Mga Aloksyon',
     profile: 'Profile',
-    reports: 'Mga Report',
+    reports: 'Mga Ulat',
     settings: 'Settings',
     logout: 'Mag-logout',
     language: 'Pinulongan',
     save: 'I-save',
     cancel: 'Kanselahon',
-    loading: 'Naglo-load...',
+    loading: 'Nag-load...',
     error: 'Error',
     retry: 'Sulayi pag-usab',
-    navigation: 'Navegasyon',
+    navigation: 'Nabigasyon',
     account: 'Account',
+
+    // Splash Screen
+    splashTagline: 'Portal sa Self-Service para sa Mag-uuma',
+    splashLoading: 'Nag-load...',
+    splashVersion: 'v1.0',
 
     // Login
     loginTitle: 'AgroProfiler',
@@ -493,6 +645,18 @@ export const translations: Record<Language, Translations> = {
     verify: 'I-verify',
     resendCode: 'I-resend ang Code',
     didntReceiveCode: 'Wala makadawat og code?',
+
+    // Login Consent
+    loginConsentTitle: 'Informed Consent',
+    loginConsentDescription: 'Basaha ug tugoti sa dili magpadayon',
+    loginConsentAgree: 'Mosang-uyon ko sa mga termino',
+    loginConsentRequired: 'Kinahanglan og Tugot',
+    loginConsentMustAgree: 'Kinahanglan ka nga mosang-uyon sa informed consent sa dili pa mag-login',
+    loginConsentPoint1: 'Kusog ko nga mosang-uyon nga apil sa sistemang AgroProfiler',
+    loginConsentPoint2: 'Nasabtan nako nga ang akong personal ug farm data kolektahon para sa agricultural planning',
+    loginConsentPoint3: 'Mosang-uyon ko sa paggamit sa akong data para sa research, policy making, ug program implementation',
+    loginConsentPoint4: 'Nasabtan nako nga ang akong impormasyon magpabilin nga confidential ug secure',
+    loginConsentPoint5: 'Makawagtang ko sa akong consent bisan unsang orasa pinaagi sa pagkontak sa Department of Agriculture',
 
     // Home
     welcomeBack: 'Maayong pagbalik',
@@ -604,13 +768,45 @@ export const translations: Record<Language, Translations> = {
     bisaya: 'Bisaya',
     languageChanged: 'Malampuson nga nabag-o ang pinulongan',
 
+    // Notifications
+    notifications: 'Mga Abiso',
+    notificationsTitle: 'Mga Abiso',
+    notificationsEmpty: 'Wala pay abiso',
+    notificationsEmptySubtitle: 'Wala bay bagong update!',
+    markAsRead: 'Markahi bilang nabasa',
+    markAllAsRead: 'Markahi tanan bilang nabasa',
+    justNow: 'Kadi lang',
+    minutesAgo: 'min ang nakalabay',
+    hoursAgo: 'hr ang nakalabay',
+    daysAgo: 'kaadlaw ang nakalabay',
+
     // Theme Settings
     themeSettings: 'Settings sa Tema',
+    settingsTitle: 'Settings',
+    settingsSubtitle: 'I-customize ang imong kasinatian sa app',
+    appearanceSection: 'Panagway',
     fontSize: 'Gidak-on sa Font',
     fontSizeSmall: 'Gamay',
     fontSizeMedium: 'Katunga',
     fontSizeLarge: 'Dako',
     fontSizeXLarge: 'Dako kaayo',
     fontSizeChanged: 'Na-update ang gidak-on sa font',
+
+    // About
+    aboutTitle: 'Bahin sa AgroProfiler',
+    aboutSubtitle: 'Portal sa Self-Service para sa Mag-uuma',
+    aboutDescription: 'Ang AgroProfiler usa ka komprehensibong sistema sa pamamahala sa agrikultura nga gihimo sa Departamento sa Agrikultura aron i-streamline ang pag-register sa mag-uuma, pag-profile sa uma, distribusyon sa aloksyon, ug pag-monitor sa programang pang-agrikultura. Nagsilbi kini nga sentralisadong platform para sa pamamahala sa data sa mag-uuma ug pagsiguro sa episyente nga paghatud sa mga serbisyo ug suporta sa agrikultura.',
+    visionTitle: 'Pangandoy',
+    visionText: 'Mahimong nangungunang digital platform para sa pamamahala sa data sa agrikultura ug paghatud sa serbisyo, nga naghatag-gahum sa mga mag-uuma nga Pilipino nga adunay tukma nga access sa mga resources, impormasyon, ug mga programa sa suporta gikan sa gobyerno.',
+    missionTitle: 'Misyon',
+    missionText: 'Maghatag sa nagkahiusa, accessible, ug secure nga sistema nga nagpasayon sa tukma nga pag-register sa mag-uuma, episyente nga alokasyon sa resources, transparent nga distribusyon sa mga input sa agrikultura, ug data-driven nga paghimo sa desisyon para sa sustainable nga pag-uswag sa agrikultura.',
+    goalsTitle: 'Mga Tinguha',
+    goal1: 'I-digitize ug i-centralize ang mga proseso sa pag-register sa mag-uuma ug pag-profile sa uma',
+    goal2: 'Pagsiguro sa transparent ug episyente nga distribusyon sa mga input sa agrikultura ug aloksyon',
+    goal3: 'Pag-enable sa data-driven nga paghimo sa palisiya ug pagplano sa programang pang-agrikultura',
+    goal4: 'Pagpaayo sa accessibility sa mga serbisyo sa agrikultura sa gobyerno para sa mga mag-uuma',
+    goal5: 'Pagsuporta sa sustainable nga pag-uswag sa agrikultura pinaagi sa tukma nga koleksyon sa data ug pag-monitor',
+    developedBy: 'Gihimo sa Departamento sa Agrikultura',
+    version: 'Bersyon 1.0',
   },
 };

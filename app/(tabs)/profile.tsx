@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { View, ScrollView, TouchableOpacity, StyleSheet, Alert } from 'react-native';
 import { useAuth } from '../../lib/store';
 import { useLanguage } from '../../lib/i18n/language-context';
-import { useFontSize, FontSize } from '../../lib/theme/font-size-context';
 import { useSidebar } from '../../lib/sidebar-context';
 import { QRCodeCard } from '../../components/QRCodeCard';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -26,13 +25,12 @@ import {
   CalendarIcon,
   UserCheckIcon,
   PenLineIcon,
-  GlobeIcon,
   ChevronRightIcon,
-  TypeIcon,
+  SettingsIcon,
 } from 'lucide-react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { InformedConsent } from '../../lib/types';
-import { Language } from '../../lib/i18n/translations';
+import { useRouter } from 'expo-router';
 
 const InfoRow = ({ label, value }: { label: string; value: string }) => (
   <View className="flex-row justify-between items-start py-3">
@@ -40,130 +38,6 @@ const InfoRow = ({ label, value }: { label: string; value: string }) => (
     <Text className="text-sm font-medium text-right flex-1">{value}</Text>
   </View>
 );
-
-// ─────────────────────────────────────────────────────────────────
-// Font Size Selector Component
-// ─────────────────────────────────────────────────────────────────
-function FontSizeSelector() {
-  const { t } = useLanguage();
-  const { fontSize, setFontSize } = useFontSize();
-  
-  const fontSizes: { size: FontSize; label: string; preview: number }[] = [
-    { size: 'small', label: t.fontSizeSmall, preview: 12 },
-    { size: 'medium', label: t.fontSizeMedium, preview: 14 },
-    { size: 'large', label: t.fontSizeLarge, preview: 16 },
-    { size: 'xlarge', label: t.fontSizeXLarge, preview: 18 },
-  ];
-
-  const handleFontSizeChange = async (size: FontSize) => {
-    await setFontSize(size);
-    Alert.alert('✓', t.fontSizeChanged);
-  };
-
-  return (
-    <Card style={{ borderRadius: 20 }}>
-      <CardHeader className="pb-2">
-        <View className="flex-row items-center gap-2">
-          <TypeIcon size={15} color="#16a34a" />
-          <CardTitle className="text-sm font-bold text-primary">{t.fontSize}</CardTitle>
-        </View>
-      </CardHeader>
-      <CardContent className="pt-0 gap-2">
-        {fontSizes.map((item) => (
-          <TouchableOpacity
-            key={item.size}
-            onPress={() => handleFontSizeChange(item.size)}
-            activeOpacity={0.7}
-            style={[
-              styles.fontSizeOption,
-              fontSize === item.size && styles.fontSizeOptionActive,
-            ]}
-          >
-            <View style={styles.fontSizeOptionLeft}>
-              <Text
-                style={[
-                  styles.fontSizePreview,
-                  { fontSize: item.preview },
-                  fontSize === item.size && styles.fontSizePreviewActive,
-                ]}
-              >
-                Aa
-              </Text>
-              <Text
-                style={[
-                  styles.fontSizeLabel,
-                  fontSize === item.size && styles.fontSizeLabelActive,
-                ]}
-              >
-                {item.label}
-              </Text>
-            </View>
-            {fontSize === item.size && (
-              <CheckCircleIcon size={18} color="#16a34a" />
-            )}
-          </TouchableOpacity>
-        ))}
-      </CardContent>
-    </Card>
-  );
-}
-
-// ─────────────────────────────────────────────────────────────────
-// Language Selector Component
-// ─────────────────────────────────────────────────────────────────
-function LanguageSelector() {
-  const { language, t, setLanguage } = useLanguage();
-  
-  const languages: { code: Language; label: string; flag: string }[] = [
-    { code: 'en', label: t.english, flag: '🇺🇸' },
-    { code: 'tl', label: t.tagalog, flag: '🇵🇭' },
-    { code: 'bis', label: t.bisaya, flag: '🇵🇭' },
-  ];
-
-  const handleLanguageChange = async (lang: Language) => {
-    await setLanguage(lang);
-    Alert.alert('✓', t.languageChanged);
-  };
-
-  return (
-    <Card style={{ borderRadius: 20 }}>
-      <CardHeader className="pb-2">
-        <View className="flex-row items-center gap-2">
-          <GlobeIcon size={15} color="#16a34a" />
-          <CardTitle className="text-sm font-bold text-primary">{t.languageSettings}</CardTitle>
-        </View>
-      </CardHeader>
-      <CardContent className="pt-0 gap-2">
-        {languages.map((lang) => (
-          <TouchableOpacity
-            key={lang.code}
-            onPress={() => handleLanguageChange(lang.code)}
-            activeOpacity={0.7}
-            style={[
-              styles.languageOption,
-              language === lang.code && styles.languageOptionActive,
-            ]}
-          >
-            <View style={styles.languageOptionLeft}>
-              <Text style={styles.languageFlag}>{lang.flag}</Text>
-              <Text
-                style={[
-                  styles.languageLabel,
-                  language === lang.code && styles.languageLabelActive,
-                ]}
-              >
-                {lang.label}
-              </Text>
-            </View>
-            {language === lang.code && (
-              <CheckCircleIcon size={18} color="#16a34a" />
-            )}
-          </TouchableOpacity>
-        ))}
-      </CardContent>
-    </Card>
-  );
-}
 
 // ─────────────────────────────────────────────────────────────────
 // Consent Status Config
@@ -435,6 +309,7 @@ export default function ProfileScreen() {
   const { farmer, logout } = useAuth();
   const { t } = useLanguage();
   const { open: openSidebar } = useSidebar();
+  const router = useRouter();
   const insets = useSafeAreaInsets();
 
   if (!farmer) return null;
@@ -509,11 +384,29 @@ export default function ProfileScreen() {
 
         <View className="px-4 gap-4 pt-5 pb-8">
 
-          {/* Language Settings */}
-          <LanguageSelector />
-
-          {/* Font Size Settings */}
-          <FontSizeSelector />
+          {/* Settings Button */}
+          <TouchableOpacity
+            onPress={() => router.push('/(tabs)/settings' as any)}
+            className="rounded-2xl p-4 flex-row items-center gap-3"
+            style={{ backgroundColor: '#f0fdf4', borderWidth: 1, borderColor: '#16a34a' }}
+            activeOpacity={0.75}
+          >
+            <View
+              className="w-12 h-12 rounded-xl items-center justify-center"
+              style={{ backgroundColor: '#16a34a' }}
+            >
+              <SettingsIcon size={24} color="#ffffff" />
+            </View>
+            <View style={{ flex: 1 }}>
+              <Text className="text-base font-bold text-primary">
+                {t.settingsTitle}
+              </Text>
+              <Text className="text-xs text-muted-foreground">
+                {t.themeSettings}
+              </Text>
+            </View>
+            <ChevronRightIcon size={20} color="#16a34a" />
+          </TouchableOpacity>
 
           {/* Identity QR Card */}
           <Card style={{ borderRadius: 20 }}>

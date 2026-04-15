@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 import { Farmer, AuthState } from './types';
 import { getToken, setToken, removeToken, loginWithOTP, getFarmerProfile } from './api';
+import { router } from 'expo-router';
 
 interface AuthContextType extends AuthState {
   login: (mobileNumber: string, otp: string) => Promise<boolean>;
@@ -64,6 +65,8 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       setTokenState(null);
       setFarmer(null);
       setIsAuthenticated(false);
+      // Navigate to login page
+      router.replace('/(auth)/login');
     } catch (error) {
       console.error('Logout error:', error);
     }

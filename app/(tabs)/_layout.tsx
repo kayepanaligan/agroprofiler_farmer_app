@@ -21,6 +21,15 @@ export default function TabsLayout() {
         
         {/* Chatbot - accessible but not in bottom bar */}
         <Tabs.Screen name="chatbot" options={{ title: 'Chatbot', href: null }} />
+        
+        {/* Settings - accessible but not in bottom bar */}
+        <Tabs.Screen name="settings" options={{ title: 'Settings', href: null }} />
+        
+        {/* Notifications - accessible but not in bottom bar */}
+        <Tabs.Screen name="notifications" options={{ title: 'Notifications', href: null }} />
+        
+        {/* About - accessible but not in bottom bar */}
+        <Tabs.Screen name="about" options={{ title: 'About', href: null }} />
       </Tabs>
     </View>
   );

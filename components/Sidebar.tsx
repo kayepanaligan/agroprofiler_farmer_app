@@ -26,6 +26,9 @@ import {
   XIcon,
   ShieldCheckIcon,
   MessageCircleIcon,
+  SettingsIcon,
+  BellIcon,
+  BookOpenIcon,
 } from 'lucide-react-native';
 
 const DRAWER_WIDTH = 300;
@@ -78,6 +81,9 @@ export function Sidebar() {
       title: t.account || 'Account',
       items: [
         { label: t.myProfileTitle, icon: UserIcon, route: '/(tabs)/profile' },
+        { label: t.notificationsTitle, icon: BellIcon, route: '/(tabs)/notifications' },
+        { label: t.settingsTitle, icon: SettingsIcon, route: '/(tabs)/settings' },
+        { label: t.aboutTitle, icon: BookOpenIcon, route: '/(tabs)/about' },
       ],
     },
   ];
